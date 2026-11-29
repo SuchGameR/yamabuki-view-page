@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "title": "技術解説 — YAMABUKI VIEW",
+    "description": "YAMABUKI VIEW を作るうえで工夫した技術的な仕組みや、ガイドライン検証の内容をまとめています。"
+  },
+  "nav": [
+    { "href": "index.html", "icon": "bx-left-arrow-alt", "label": "概要へ" },
+    { "href": "#stack", "icon": "bx-layer", "label": "使った技術" },
+    { "href": "#sync", "icon": "bx-cube", "label": "3Dの仕組み" },
+    { "href": "#loader", "icon": "bx-data", "label": "読み込み" },
+    { "href": "#hig", "icon": "bx-ruler", "label": "デザイン検証" }
+  ],
+  "toc": {
+    "enabled": true,
+    "title": "目次"
+  },
+  "hero": {
+    "id": "tech-overview",
+    "eyebrow": "TECHNICAL NOTES",
+    "title": "技術解説",
+    "lead": "Bun や Vue、TypeScript を使った画面の作り方や、Pannellum と Three.js を組み合わせて矢印を動かす仕組み、画像を軽くするための工夫をまとめました。",
+    "keywords": [
+      "Bun",
+      "Vite",
+      "Vue",
+      "TypeScript",
+      "Tailwind CSS",
+      "Lucide Icons",
+      "Pannellum",
+      "Three.js",
+      "Apple HIG"
+    ],
+    "backLink": {
+      "href": "index.html",
+      "label": "概要ページへ戻る"
+    }
+  },
+  "sections": [
+    {
+      "id": "stack",
+      "num": "01",
+      "title": "使った技術",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ページを何度も再読み込みせず、アプリのようにサクサク動かせるように SPA という構成で作りました。使った主な技術と、それぞれを採用した理由は次の通りです。"
+        },
+        {
+          "type": "specs",
+          "items": [
+            {
+              "label": "Bun / Vite",
+              "value": "ライブラリの管理や開発サーバーの起動が速く、試行錯誤の回数を増やすために導入。"
+            },
+            {
+              "label": "Vue / Pinia",
+              "value": "今いる場所やフロアの情報をまとめて管理し、リロードなしで画面を切り替えるため。"
+            },
+            {
+              "label": "TypeScript",
+              "value": "地点データや角度の計算に型をつけて、開発中のミスを減らすため。"
+            },
+            {
+              "label": "HTML / CSS",
+              "value": "パノラマ画面の上にボタンやメニューを重ねて、スマホでも見やすく整えるため。"
+            },
+            {
+              "label": "Tailwind CSS",
+              "value": "ユーティリティクラスで素早くレイアウトを組み、UI の微調整をしやすくするため。"
+            },
+            {
+              "label": "Lucide Icons",
+              "value": "ボタンやメニューのアイコンを、シンプルで統一感のあるデザインに揃えるため。"
+            },
+            {
+              "label": "Pannellum",
+              "value": "360°のパノラマ画像を表示し、ドラッグで見回せるようにするため。"
+            },
+            {
+              "label": "Three.js",
+              "value": "パノラマの上に透明な 3D 画面を重ねて、移動用の矢印や床のグリッドを出すため。"
+            }
+          ]
+        },
+        {
+          "type": "subhead",
+          "text": "場所とつながりの持ち方"
+        },
+        {
+          "type": "paragraph",
+          "text": "校内の各地点には「どの画像を使うか」「どの方向に次の地点があるか」という情報をデータとして持たせています。このつながりをたどることで、今いる場所から目的地までの道順も計算できるようにしています。"
+        },
+        {
+          "type": "code",
+          "lang": "typescript",
+          "caption": "地点データのイメージ",
+          "code": "interface Link {\n  targetId: string;   // 移動先のID\n  yaw: number;        // 矢印を出す向き\n  targetYaw?: number; // 移動した直後に向く方向\n}\n\ninterface SceneNode {\n  id: string;\n  image: string;\n  links: Link[];\n}"
+        }
+      ]
+    },
+    {
+      "id": "sync",
+      "num": "02",
+      "title": "3Dの仕組み",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "移動用の矢印をパノラマ写真の上へ自然になじませるため、まず撮影の条件から「どうすれば立体感が合うか」を考察し、その考えをもとに 3D 描画を組み込みました。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "考察：カメラの高さが一定なら床と接して見えるはず",
+              "text": "校内の撮影では毎回同じ高さで床と水平にカメラを構えているため、カメラから床までの距離が変わりません。つまり 3D 空間でも同じ高さに仮想の床を作って矢印を置けば、遠近法的にパノラマの床とぴったり接して違和感なく見えるはずだと考えました。",
+              "image": "image-cam.png",
+              "imageAlt": "示した図",
+              "imageCaption": "水平時のカメラの高さは一定で、床までの距離も変わらない"
+            },
+            {
+              "title": "実装：景色と 3D カメラの向きを毎回そろえる",
+              "text": "この考察をもとに、ユーザーが画面をドラッグして視点が変わるたびに Pannellum から「今どちらを向いているか」と「ズームの広さ」を取得し、Three.js のカメラにも同じ角度を設定して床上の矢印がズレないようにしました。"
+            },
+            {
+              "title": "操作を邪魔しない重ね方",
+              "text": "Three.js の画面はポインター操作をすり抜ける設定にしておき、ドラッグで見回す操作はそのまま Pannellum に渡しています。クリックされたときだけ位置を計算して、床の上にある一番近い矢印を判定しています。"
+            },
+            {
+              "title": "移動したあとの向きを合わせる",
+              "text": "次の場所へ移動したときに突然後ろを向いてしまわないよう、移動元と移動先の位置関係から進行方向を計算して視線を合わせるようにしました。"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "typescript",
+          "caption": "パノラマの向きに合わせて 3D カメラを動かすイメージ",
+          "code": "// パノラマ側の向き (yaw, pitch) を 3D カメラにコピーする\ncamera.rotation.order = 'YXZ';\ncamera.rotation.y = -yaw * DEG2RAD;\ncamera.rotation.x = pitch * DEG2RAD;\n\n// ズーム具合に合わせてカメラの視野角も更新\ncamera.fov = calcVerticalFov(hfov, aspect);\ncamera.updateProjectionMatrix();"
+        },
+        {
+          "type": "hint",
+          "title": "PC とスマホでの操作の違い",
+          "text": "PC ではマウスカーソルに追従する矢印を出してクリックしやすくし、スマホでは画面が向いている方向のマークを青く目立たせてタップで進めるように分けています。",
+          "open": false
+        }
+      ]
+    },
+    {
+      "id": "loader",
+      "num": "03",
+      "title": "読み込みの工夫",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "360°の画像は 1枚あたりのデータが大きくなりやすいため、そのまま読み込むと待ち時間が長くなってしまいます。そこで、読み込み方と画像の用意の仕方で工夫を入れました。"
+        },
+        {
+          "type": "subhead",
+          "text": "近い場所から優先して読み込む"
+        },
+        {
+          "type": "paragraph",
+          "text": "まず今いる場所の画像を最優先で読み込み、そのあと「1回移動した先」「2回移動した先」のように近い場所から順番に裏で先読みしています。もし別の場所へ移動したら、優先度が下がった途中の通信はキャンセルして、今の場所に必要な画像を優先させます。"
+        },
+        {
+          "type": "subhead",
+          "text": "画像を分割して必要な分だけ表示する"
+        },
+        {
+          "type": "paragraph",
+          "text": "大きな 1枚の画像をそのまま送るのではなく、あらかじめ Python のスクリプトで画像を細かく分割して軽量化しておき、今見ている方向のパーツだけを段階的に読み込めるようにしました。これにより、最初から高画質な画像全部を待たずに見渡せるようになります。"
+        }
+      ]
+    },
+    {
+      "id": "hig",
+      "num": "04",
+      "title": "デザイン検証",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "見た目の使いやすさを「なんとなく」で判断しないよう、Apple のデザインガイドラインである Apple HIG を参考にして 4つの観点・8項目を数値でチェックしました。"
+        },
+        {
+          "type": "table",
+          "columns": [
+            { "label": "観点", "role": "key" },
+            { "label": "チェックした内容", "role": "normal" },
+            { "label": "確認した場所", "role": "emphasis" }
+          ],
+          "rows": [
+            ["押しやすさ", "ボタンが 44×44pt 以上あるか、間隔が狭すぎないか", "DevTools で幅・高さ・余白を計測"],
+            ["見やすさ", "文字の大きさや行間、背景とのコントラストが十分か", "CSS の文字サイズと色の差を確認"],
+            ["分かりやすさ", "今どこにいるか、次に何をすればいいか迷わないか", "見出しやラベルの書き方をチェック"],
+            ["統一感", "ボタンを押したときの反応や見た目が揃っているか", "フォーカス表示や選択時のスタイルを確認"]
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "ガイドラインで目安にされるサイズ",
+          "unit": "px",
+          "max": 60,
+          "items": [
+            { "label": "最低限ほしいボタンの大きさ", "value": 44, "highlight": true, "note": "指で押し間違えにくいとされる 44×44pt の基準" },
+            { "label": "ゆとりのあるボタンの大きさ", "value": 48, "highlight": false, "note": "メニューなどでよく使われる押しやすいサイズ" },
+            { "label": "本文の文字サイズ", "value": 16, "highlight": false, "note": "スマホでも拡大せずに読みやすい標準サイズ" }
+          ]
+        },
+        {
+          "type": "link",
+          "title": "概要・アンケート結果に戻る",
+          "text": "アプリの背景やアンケート結果、開発で苦労した点は概要ページにまとめています。",
+          "href": "index.html",
+          "buttonLabel": "概要ページへ戻る"
+        }
+      ]
+    }
+  ],
+  "footer": "© 2026 YAMABUKI VIEW"
+}

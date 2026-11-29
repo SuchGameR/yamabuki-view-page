@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="東京都新宿山吹高等学校 定時制の校内ストリートビューアプリ「YAMABUKI VIEW」の開発と品質検証の記録。">
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <title>YAMABUKI VIEW</title>
+</head>
+<body>
+    <a class="skip-link" href="#main">本文へスキップ</a>
+
+    <header>
+        <a href="index.html#overview" class="logo" aria-label="YAMABUKI VIEW ホーム"></a>
+    </header>
+
+    <nav class="navbar" aria-label="メインメニュー">
+        <ul class="nav-links" id="nav-links"></ul>
+    </nav>
+
+    <main id="main" data-source="./content.json"></main>
+
+    <footer>
+        <p id="footer-text"></p>
+    </footer>
+
+    <div class="jump-menu" id="jump-menu" hidden>
+        <div class="jump-backdrop" id="jump-backdrop" hidden></div>
+        <div class="jump-panel" id="jump-panel" role="dialog" aria-modal="true" aria-label="セクションへジャンプ" hidden>
+            <div class="jump-header">
+                <p class="jump-title">セクションへ移動</p>
+                <button type="button" class="jump-close" id="jump-close" aria-label="メニューを閉じる">
+                    <i class="bx bx-x" aria-hidden="true"></i>
+                </button>
+            </div>
+            <ul class="jump-list" id="jump-list"></ul>
+        </div>
+        <button
+            type="button"
+            class="jump-toggle"
+            id="jump-toggle"
+            aria-expanded="false"
+            aria-controls="jump-panel"
+            aria-label="目次メニューを開く">
+            <i class="bx bx-menu" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="renderer.js" defer></script>
+</body>
+</html>

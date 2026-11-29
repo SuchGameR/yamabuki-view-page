@@ -1,0 +1,325 @@
+﻿{
+  "meta": {
+    "title": "YAMABUKI VIEW",
+    "description": "東京都新宿山吹高等学校 定時制の校内ストリートビューアプリ「YAMABUKI VIEW」の開発と品質検証の記録。"
+  },
+  "nav": [
+    { "href": "#overview", "icon": "bx-home-alt", "label": "概要" },
+    { "href": "#demo", "icon": "bx-play-circle", "label": "デモ" },
+    { "href": "#verification", "icon": "bx-clipboard", "label": "検証" },
+    { "href": "#technology", "icon": "bx-cog", "label": "仕組み" },
+    { "href": "tech.html", "icon": "bx-code-alt", "label": "技術詳細" }
+  ],
+  "toc": {
+    "enabled": true,
+    "title": "目次"
+  },
+  "hero": {
+    "id": "overview",
+    "eyebrow": "学校内ストリートビューアプリの開発",
+    "title": "YAMABUKI VIEW",
+    "lead": "卒業しても、母校の風景をいつでも振り返れるように。校内を360°パノラマで巡るストリートビューアプリを制作し、3つの観点から品質を検証しました。",
+    "image": {
+      "src": "hero.svg",
+      "alt": "YAMABUKI VIEW のイメージ画像",
+      "caption": ""
+    },
+    "keywords": [
+      "360°パノラマ",
+      "校内ストリートビュー",
+      "東京都新宿山吹高等学校 定時制"
+    ]
+  },
+  "sections": [
+    {
+      "id": "purpose",
+      "num": "01",
+      "title": "背景と目的",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "学校生活で過ごした校舎や教室、廊下の風景は、卒業すると見る機会がなくなります。卒業生をペルソナに、母校の風景を懐かしみ、いつでも思い出を振り返れるようにしたいという思いが本研究の出発点です。"
+        },
+        {
+          "type": "paragraph",
+          "text": "学校内の風景をデジタルデータとして保存し、利用者が自由に校内を巡ることのできるストリートビューアプリを制作しました。時間や場所にとらわれず、学校で過ごした日々を振り返られる環境を目指しています。"
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "num": "02",
+      "title": "アプリの概要",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "アプリ名は「YAMABUKI VIEW」。校内の風景を360°パノラマ画像で記録し、デジタル空間上で自由に巡ることができる校内ストリートビューアプリです。実際の校舎・教室・廊下を撮影した画像を使い、周囲を見渡したり撮影地点を移動したりすることで、校内を歩いているような閲覧体験を実現することを目指しています。"
+        },
+        {
+          "type": "features",
+          "items": [
+            {
+              "icon": "bx-globe",
+              "title": "360°パノラマ表示",
+              "text": "校内の風景を360°パノラマ画像で記録し、見渡せるようにしています。"
+            },
+            {
+              "icon": "bx-map",
+              "title": "撮影地点の移動",
+              "text": "ドラッグとクリックで撮影地点の間を移動できるようにしています。"
+            },
+            {
+              "icon": "bx-desktop",
+              "title": "ブラウザで動作",
+              "text": "PC・スマートフォンのブラウザで動作するよう設計・開発しています。"
+            }
+          ]
+        },
+        {
+          "type": "hint",
+          "title": "操作のヒント",
+          "text": "画面をドラッグすると周囲を360°見渡せます。表示される矢印をクリックすると次の撮影地点へ移動します。",
+          "open": false
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "num": "03",
+      "title": "アプリの動き",
+      "blocks": [
+        {
+          "type": "video",
+          "embedUrl": "https://www.youtube.com/embed/O-ZTAnbhUjA?rel=0",
+          "title": "YAMABUKI VIEW アプリの動作デモ",
+          "caption": "動作デモ（動画は後日公開予定）"
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "num": "04",
+      "title": "検証の詳細",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "アプリの品質を確認するため、性能・デザイン・他アプリとの比較という3つの観点から検証しました。検証を通じて、当初は想定していなかった課題も明らかになりました。"
+        },
+        {
+          "type": "subhead",
+          "text": "検証の手法"
+        },
+        {
+          "type": "table",
+          "columns": [
+            { "label": "観点", "role": "key" },
+            { "label": "手法", "role": "sub" },
+            { "label": "内容", "role": "normal" }
+          ],
+          "rows": [
+            ["パフォーマンス", "ベンチマーク（Lighthouse）", "モバイルを含む環境で読み込み性能を測定。LCPなどの指標を確認。"],
+            ["デザインとUI", "ガイドライン（Apple HIG）", "4カテゴリ・8項目を、ソースコードとDevToolsの値から確認。"],
+            ["参考アプリ比較", "比較検証（Google Map）", "Google Mapを基準に、8項目を〇・△・×で評価。"]
+          ]
+        },
+        {
+          "type": "subhead",
+          "text": "検証の結果"
+        },
+        {
+          "type": "compareTable",
+          "beforeLabel": "検証前の予想",
+          "afterLabel": "検証で分かったこと",
+          "rows": [
+            ["画像が重いのでは？", "画像の処理方法に問題があった"],
+            ["使いやすいと思う", "設計ルール的には不適切だった"],
+            ["やや劣るが快適", "データの処理が非効率的だった"]
+          ]
+        },
+        {
+          "type": "subhead",
+          "text": "アンケート（有効回答 30件）"
+        },
+        {
+          "type": "paragraph",
+          "text": "学校説明会に来校した中学生・保護者を対象にアンケートを実施しました（有効回答30件）。「最初の操作が分かった」が90.0%（27件）、「学校で使えるなら使いたい」が93.3%（28件）と高い評価を得た一方、現在地の把握や操作感・視認性に課題が挙がりました。"
+        },
+        {
+          "type": "chart",
+          "title": "Q1. 最初の操作で進め方が分かったか（n=30）",
+          "chartType": "bar",
+          "unit": "件",
+          "total": 30,
+          "max": 20,
+          "items": [
+            { "label": "すぐわかった", "value": 13, "highlight": true },
+            { "label": "少し迷ったが分かった", "value": 14, "highlight": true },
+            { "label": "かなり迷った", "value": 3, "highlight": false },
+            { "label": "分からなかった", "value": 0, "highlight": false }
+          ],
+          "caption": "「すぐわかった」13件＋「少し迷ったが分かった」14件＝計27件（90.0%）"
+        },
+        {
+          "type": "chart",
+          "title": "Q3. 学校でも使えるなら使いたいか（n=30）",
+          "chartType": "bar",
+          "unit": "件",
+          "total": 30,
+          "max": 20,
+          "items": [
+            { "label": "とても思う", "value": 17, "highlight": true },
+            { "label": "少し思う", "value": 11, "highlight": true },
+            { "label": "あまり思わない", "value": 1, "highlight": false },
+            { "label": "思わない", "value": 1, "highlight": false }
+          ],
+          "caption": "「とても思う」17件＋「少し思う」11件＝計28件（93.3%）"
+        },
+        {
+          "type": "chart",
+          "title": "Q2. 体験中に気になった点（複数回答 / n=30）",
+          "chartType": "bar",
+          "unit": "件",
+          "total": 30,
+          "max": 16,
+          "items": [
+            { "label": "今いる場所がわからなくなった", "value": 13, "highlight": true },
+            { "label": "操作しづらかった", "value": 8, "highlight": true },
+            { "label": "特になし", "value": 8, "highlight": false },
+            { "label": "見づらかった", "value": 3, "highlight": false },
+            { "label": "その他（視点リセット・酔い等）", "value": 3, "highlight": false },
+            { "label": "待ち時間", "value": 2, "highlight": false }
+          ],
+          "caption": "「その他」の内訳：移動時に視点が下を向いて酔う／トイレに入れなかった／視点がリセットされてしまう"
+        },
+        {
+          "type": "hint",
+          "title": "自由記述の主な要望と、体験観察から分かったこと",
+          "items": [
+            "視点・操作：移動後に視点が逆・下を向く問題や視点リセットの修正、操作反転の切り替え要望",
+            "ナビ・UI：ミニマップや現在地（部屋名）の常時表示、部屋名からのジャンプ機能",
+            "マップ拡張：他の階への移動（階段）、未実装エリアやトイレへの対応",
+            "体験・演出：部活動の様子や教室の役割表示、移動アニメーションや探索要素への期待",
+            "観察での気付き：ドラッグ操作やPC操作に慣れていない方が多く、画面が大きい環境ではボタンが相対的に小さく気づかれにくかった"
+          ],
+          "open": false
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "num": "05",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SPA（Single Page Application）を採用し、ページ全体を再読み込みせずに画面遷移します。Google Mapを参考に、360°パノラマの閲覧と撮影地点間の移動をスムーズに行える構成を目指しました。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "撮影",
+              "text": "学校のInsta360を使い、校内の風景を360°で撮影します。",
+              "image": "",
+              "imageAlt": "",
+              "imageCaption": ""
+            },
+            {
+              "title": "表示",
+              "text": "Pannellumで360°画像を表示し、Three.jsで移動用の3D矢印を描画します。",
+              "image": "",
+              "imageAlt": "",
+              "imageCaption": ""
+            },
+            {
+              "title": "移動",
+              "text": "ドラッグとクリックで撮影地点を移動。SPAにより画面遷移を滑らかにします。",
+              "image": "",
+              "imageAlt": "",
+              "imageCaption": ""
+            }
+          ]
+        },
+        {
+          "type": "link",
+          "title": "技術的な仕組みを詳しく知りたい方へ",
+          "text": "Bun ランタイム・Vue・TypeScript・Pannellum・Three.js の連携構造や、Apple HIG ガイドライン検証の詳細を専用ページにまとめました。",
+          "href": "tech.html",
+          "buttonLabel": "技術解説ページを見る"
+        },
+        {
+          "type": "note",
+          "text": "なお、本アプリのソースコード自体は非公開です。"
+        }
+      ]
+    },
+    {
+      "id": "challenges",
+      "num": "06",
+      "title": "開発で苦労した点",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "校内を歩くような自然な体験をブラウザ上で実現するにあたり、表示の同期・データ量・操作性の3点で特に試行錯誤を重ねました。"
+        },
+        {
+          "type": "subhead",
+          "text": "パノラマと3D矢印の視点同期"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pannellum が描画する360°パノラマの向き（Yaw・Pitch・FOV）と、Three.js で重ねて描画する移動用3D矢印のカメラ姿勢を毎フレーム一致させる処理に苦労しました。わずかな座標系や視野角のズレでも矢印が浮いて見えるため、カメラパラメータを揃える調整を繰り返しました。"
+        },
+        {
+          "type": "subhead",
+          "text": "360°画像の読み込み負荷と表示速度"
+        },
+        {
+          "type": "paragraph",
+          "text": "高解像度なパノラマ画像をそのまま読み込むと初期通信量が大きくなり、特にモバイル環境で待ち時間が発生しました。画質を保ちながら軽快に遷移させるためのデータ処理・圧縮方針の見直しが必要になりました。"
+        },
+        {
+          "type": "subhead",
+          "text": "スマホ操作時のタップ領域と現在地把握"
+        },
+        {
+          "type": "paragraph",
+          "text": "PCでは問題なく操作できても、スマートフォンの小さな画面では矢印やUIが押しづらく、自分が校内のどこにいるか迷いやすいという課題が検証とアンケートで見つかりました。"
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "num": "07",
+      "title": "評価とまとめ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "利用者から肯定的な評価を得られた一方、性能面やUI設計、データ処理には改善の余地があることが分かりました。YAMABUKI VIEWには一定の利用価値が期待できるものの、より快適なサービスにするには技術面の改善も重要です。"
+        },
+        {
+          "type": "subhead",
+          "text": "課題と改善"
+        },
+        {
+          "type": "table",
+          "columns": [
+            { "label": "観点", "role": "key" },
+            { "label": "課題", "role": "normal" },
+            { "label": "改善アプローチ", "role": "emphasis" }
+          ],
+          "rows": [
+            ["パフォーマンス", "初期データが重く、待ち時間が発生", "タイル分割で段階読み込み、解像度を段階表示"],
+            ["デザインとUI", "直感的に使えず迷わせる（HIG基準のタップ領域）", "タップ領域をHIG基準に修正"],
+            ["参考アプリ比較", "初期データ量で相対的に劣位", "画像の軽量化（WebP化など）を徹底"]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "今後も検証で得られた課題を一つずつ解決し、利便性と性能の両立を目指して開発を続けていきます。"
+        }
+      ]
+    }
+  ],
+  "footer": "© 2026 YAMABUKI VIEW"
+}
